@@ -12,6 +12,11 @@ create table if not exists public.lab_profiles (
   check (teacher_id is null or teacher_id <> id)
 );
 
+-- Class is set by the administrator alongside the student's role.
+alter table public.lab_profiles
+  add column if not exists school_grade smallint
+  check (school_grade is null or (school_grade between 1 and 11 and role = 'student'));
+
 create table if not exists public.lab_progress (
   student_id uuid primary key references public.lab_profiles(id) on delete cascade,
   payload jsonb not null check (
