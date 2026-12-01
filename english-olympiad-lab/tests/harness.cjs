@@ -11,7 +11,7 @@ function boot(stored,options={}){
  const location={hash:'#/home'};
  const history={replaceState(_state,_title,hash){location.hash=hash;}};
  const timers=[];const ctx={window,document,location,history,localStorage:{getItem(k){if(flags.failRead)throw Error('Storage blocked');return storage.get(k)??null;},setItem(k,v){if(flags.failWrite)throw Error('Quota exceeded');storage.set(k,String(v));}},console,setTimeout(){},clearTimeout(){},setInterval(fn){timers.push(fn);},URL:{createObjectURL(blob){const key='blob:test-'+blobs.size;blobs.set(key,blob);return key;},revokeObjectURL(){}},Blob,Date:FakeDate,Set,JSON,Math};
- vm.createContext(ctx);for(const f of ['theme.js','ui-icons.js','data.js','lessons.js','lesson-guides-data.js','lesson-videos.js','lesson-guides.js','words.js','retests.js','reading.js','mocks.js','grade8-data.js','exam-notes.js','grade8.js','study-practice.js','study.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
+ vm.createContext(ctx);for(const f of ['theme.js','ui-icons.js','data.js','lessons.js','lesson-guides-data.js','lesson-videos.js','lesson-guides.js','words.js','retests.js','reading.js','mocks.js','grade8-data.js','exam-notes.js','grade8.js','study-practice.js','study.js','olympiad-prep-data.js','olympiad-prep.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
  const lab=window.__LAB__;
  function navigate(route){ctx.location.hash=route;lab.render();}
  function input(dataset,value,extra={}){const el=Object.assign(node('input'),{dataset,value},extra);events.input({target:el,isComposing:false});return el;}
