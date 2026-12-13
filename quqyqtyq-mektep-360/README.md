@@ -1,6 +1,6 @@
 # Құқықтық мектеп кеңістігі: теориядан тәжірибеге
 
-Kazakh-language 360° educational school. Static website: serve `dist/` over HTTP. No build step or backend. Mouse/touch drag, accessible turn/zoom buttons, nine law branches, six sequential stations, 18 questions with feedback and retries, locally stored progress, participation certificate through the browser’s native print dialog (including Save as PDF where available).
+Kazakh-language 360° educational school. Static website: serve `dist/` over HTTP. No build step or backend. Mouse/touch drag, accessible turn/zoom buttons, nine law branches, six sequential stations, 18 alternative scenarios (three per station) with 54 authored questions and feedback, locally stored progress, participation certificate through the browser’s native print dialog (including Save as PDF where available).
 
 ## Validation
 `node scripts/check.mjs`
@@ -21,3 +21,6 @@ Exterior and yard panoramas render at 6144×3072; interiors at 4608×2304. Run `
 
 ## Scenario videos
 Six user-provided animated scenarios are hosted locally in `dist/videos/` and mapped by station number in `dist/videos.js`. Each video is approximately 10 seconds, H.264/AAC MP4 at 1280×720 with fast-start metadata. WebP posters are extracted from the supplied videos. Playback starts on request, supports native pause/seek/fullscreen controls and inline playback on phones, and pauses whenever the scenario dialog closes. The same player and playback position persist when answering questions about the same scenario. Only the current scenario requests video metadata; videos never autoplay on entry. The scenario text remains visible alongside the video and a direct file link appears if playback fails. Desktop uses two columns and mobile places the video above the text.
+
+## Fallbacks, results and certificates
+Each station offers three alternative scenarios. Solve all three questions in a scenario to pass that station; the other scenarios stay hidden. One wrong answer ends that scenario and opens the next alternative after feedback. A wrong answer in the third scenario terminates the whole attempt, including after a page reload. Only a fresh restart can begin another attempt. The Finish control is available in the panorama and inside dialogs; an incomplete result has no certificate. Certificates require a validated successful scenario in every station, checked again on preview and print. Existing original answer keys are preserved. The certificate has a responsive preview and an A4 landscape print layout with the learner's name and completion date. Names are inserted as text and never sent to a server.
