@@ -3,6 +3,18 @@ import fs from 'node:fs';
 import{laws,stations,sources,getSaved}from'../dist/data.js';
 import{answerKey,scenarioStatus,stationProgress,getProgress}from'../dist/progress.js';
 import{formatCompletionDate}from'../dist/certificate.js';
+import{videos}from'../dist/videos.js';
+assert.equal(videos.length,stations.length);
+const videoPaths=new Set();
+for(const [i,station] of stations.entries()){
+  assert.equal(videos[i].length,station.scenarios.length);
+  for(const video of videos[i]){
+    assert.ok(!videoPaths.has(video.src),'each scenario has its own video');videoPaths.add(video.src);
+    const mp4=fs.readFileSync(`dist/${video.src}`);
+    assert.ok(mp4.length>100000);assert.ok(fs.statSync(`dist/${video.poster}`).size>500);
+    assert.ok(mp4.indexOf(Buffer.from('moov'))<mp4.indexOf(Buffer.from('mdat')),'video metadata loads before media');
+  }
+}
 assert.equal(laws.length,9);assert.equal(stations.length,6);assert.equal(stations.flatMap(s=>s.questions).length,18);
 for(const s of stations){assert.equal(s.questions.length,3);for(const q of s.questions){assert.equal(q.options.length,3);assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<3);assert.ok(q.why.length>30)}for(const r of s.refs)assert.ok(sources[r])}
 assert.deepEqual(getSaved({getItem:()=>'{broken'}),{completed:[],answers:{},read:[]});assert.deepEqual(getSaved({getItem:()=>JSON.stringify({completed:[0,0,-1,6,'1',2],read:[1,9],answers:{}})}),{completed:[0,2],read:[1],answers:{}});
