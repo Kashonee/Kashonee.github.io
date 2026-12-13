@@ -3,7 +3,7 @@
 Kazakh-language 360° educational school. Static website: serve `dist/` over HTTP. No build step or backend. Mouse/touch drag, accessible turn/zoom buttons, nine law branches, six sequential stations, 18 alternative scenarios (three per station) with 54 authored questions and feedback, locally stored progress, participation certificate through the browser’s native print dialog (including Save as PDF where available).
 
 ## Validation
-`node scripts/check.mjs`
+`node scripts/check.mjs` and `node scripts/check-panorama.mjs`
 
 ## Source assets
 `scripts/scene-source.js` describes the original modeled school and rooms. `scripts/export-scenes.mjs` exports meshes and textures using the runtime's installed @napi-rs/canvas; `scripts/render-panoramas.py` renders equirectangular images in Blender Cycles; `python scripts/cubemaps.py <scene ...>` creates six WebP cube faces per scene. Render intermediates use /tmp/qq-scenes. Export script must be run from repository root. Blender, Python NumPy and Pillow required for asset regeneration only. Browser runtime uses self-hosted Three.js math and a Canvas 2D cubemap renderer, avoiding WebGL requirements.
@@ -24,3 +24,8 @@ Eighteen user-provided animated scenarios are hosted locally in `dist/videos/` a
 
 ## Fallbacks, results and certificates
 Each station offers three alternative scenarios. Solve all three questions in a scenario to pass that station; the other scenarios stay hidden. One wrong answer ends that scenario and opens the next alternative after feedback. A wrong answer in the third scenario terminates the whole attempt, including after a page reload. Only a fresh restart can begin another attempt. The Finish control is available in the panorama and inside dialogs; an incomplete result has no certificate. Certificates require a validated successful scenario in every station, checked again on preview and print. Existing original answer keys are preserved. The certificate has a responsive preview and an A4 landscape print layout with the learner's name and completion date. Names are inserted as text and never sent to a server.
+
+## Fast room transitions
+Each scene first displays a 384px cubemap atlas from `dist/panoramas/previews/` (12–19 KB, one request), then upgrades to the original desktop or mobile cube faces. Preview pixels remain cached for every visited room; only two detailed scenes are retained. The likely next room is prefetched at low priority. Detail extraction yields between cube faces, and rapid navigation ignores stale results and errors. High-resolution image failure leaves the working preview in place.
+
+Regenerate preview atlases with `python3 scripts/make-previews.py` (Pillow). The runtime imports `dist/vendor/three-math.js`, a minified subset of the existing Three.js source; regenerate it with `esbuild scripts/panorama-math-entry.js --bundle --minify --format=esm --outfile=dist/vendor/three-math.js`. No build tool is required to serve the site.
